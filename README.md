@@ -1,7 +1,7 @@
 # packetlens
 
 [![CI](https://github.com/Eng-Ali-Sewar-CYS/packetlens/actions/workflows/ci.yml/badge.svg)](https://github.com/Eng-Ali-Sewar-CYS/packetlens/actions)
-![Rust](https://img.shields.io/badge/rust-1.75%2B-orange)
+![Rust](https://img.shields.io/badge/rust-stable-orange)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
 A `.pcap` analyzer written from scratch in Rust — no `libpcap`, no parsing crates, just a single binary that turns a capture file into a readable traffic report with DNS queries, HTTP hosts and port-scan detection.
@@ -127,8 +127,12 @@ packetlens capture.pcap --json > report.json
 
 ## Tests
 
+Use the current stable Rust toolchain and Python 3 (the smoke tests use local fixtures only).
+
 ```bash
-cargo test
+cargo test --locked
+cargo build --locked --release
+python3 tests/smoke.py target/release/packetlens
 ```
 
 10 unit tests build synthetic pcap files and frames in memory: header parsing, truncation handling, TCP/HTTP parsing, DNS with and without compression pointers, SYN sweep detection and timestamp formatting.
