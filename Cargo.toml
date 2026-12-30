@@ -1,0 +1,19 @@
+[package]
+name = "packetlens"
+version = "0.1.0"
+edition = "2021"
+description = "PCAP analyzer written from scratch: parses Ethernet/IP/TCP/UDP/DNS/HTTP and reports traffic stats"
+license = "MIT"
+repository = "https://github.com/Eng-Ali-Sewar-CYS/packetlens"
+keywords = ["pcap", "network", "packet-analysis", "dns", "cli"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
